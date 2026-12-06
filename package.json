@@ -3,11 +3,11 @@
   "type": "module",
   "version": "12.0.0",
   "private": true,
-  "packageManager": "nub@0.11.2",
+  "packageManager": "nub@0.11.3",
   "devEngines": {
     "packageManager": {
       "name": "nub",
-      "version": "^0.11.2",
+      "version": "^0.11.3",
       "onFail": "ignore"
     }
   },
@@ -17,10 +17,10 @@
     "@lumirelle/linter-plugins-oxlint": "^0.1.0",
     "bumpp": "^12.3.0",
     "changelogithub": "^15.0.5",
-    "eslint": "^10.15.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
-    "oxlint-tsgolint": "^7.0.2008",
+    "eslint": "^10.16.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "taze": "^21.3.0"
   }
 }
