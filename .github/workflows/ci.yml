@@ -25,21 +25,6 @@ on:
         type: string
         default: ''
 
-      cache-path:
-        required: false
-        type: string
-        default: ''
-
-      cache-key:
-        required: false
-        type: string
-        default: ''
-
-      cache-restore-keys:
-        required: false
-        type: string
-        default: ''
-
       os-matrix:
         required: false
         type: string
@@ -74,9 +59,6 @@ jobs:
         uses: lumirelle/workflows/setup-mise@v11
         with:
           cache-preset: ${{ inputs.check-cache-preset != '' && inputs.check-cache-preset || inputs.cache-preset }}
-          cache-path: ${{ inputs.cache-path }}
-          cache-key: ${{ inputs.cache-key }}
-          cache-restore-keys: ${{ inputs.cache-restore-keys }}
           debug: ${{ inputs.debug }}
 
       - name: Check
@@ -95,9 +77,6 @@ jobs:
         uses: lumirelle/workflows/setup-mise@v11
         with:
           cache-preset: ${{ inputs.test-cache-preset != '' && inputs.test-cache-preset || inputs.cache-preset }}
-          cache-path: ${{ inputs.cache-path }}
-          cache-key: ${{ inputs.cache-key }}
-          cache-restore-keys: ${{ inputs.cache-restore-keys }}
           debug: ${{ inputs.debug }}
 
       - name: Convert runtime version

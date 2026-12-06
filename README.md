@@ -26,19 +26,7 @@ You can pass a single preset or comma-separated multiple:
     cache-preset: 'nub,mise-task'
 ```
 
-Each preset runs as an independent cache step with its own key and path. If a preset's default path or key does not fit your setup, disable that preset and define the cache with the custom options below.
-
-For a custom cache, set `cache-path` (and optionally `cache-key` / `cache-restore-keys`). This adds an extra cache step alongside any presets:
-
-```yaml
-- uses: lumirelle/workflows/setup-mise@v11
-  with:
-    # nub & mise-task still works
-    cache-preset: 'nub,mise-task'
-    # Your custom cache rules
-    cache-path: ./.cache
-    cache-key: 'my-cache-${{ runner.os }}'
-```
+Each preset runs as an independent cache step with its own key and path.
 
 ## Workflows
 

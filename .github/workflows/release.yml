@@ -13,21 +13,6 @@ on:
         type: string
         default: ''
 
-      cache-path:
-        required: false
-        type: string
-        default: ''
-
-      cache-key:
-        required: false
-        type: string
-        default: ''
-
-      cache-restore-keys:
-        required: false
-        type: string
-        default: ''
-
       debug:
         required: false
         type: boolean
@@ -61,9 +46,6 @@ jobs:
         with:
           fetch-all: true
           cache-preset: ${{ inputs.cache-preset }}
-          cache-path: ${{ inputs.cache-path }}
-          cache-key: ${{ inputs.cache-key }}
-          cache-restore-keys: ${{ inputs.cache-restore-keys }}
           debug: ${{ inputs.debug }}
 
       - name: Generate changelog

@@ -25,18 +25,6 @@ inputs:
       Available presets: 'nub', 'mise-task', 'eslint'.
     default: ''
 
-  cache-path:
-    description: Path to cache via actions/cache. Enables a custom cache step alongside any preset.
-    default: ''
-
-  cache-key:
-    description: Cache key for the custom cache step. Defaults to 'custom-<runner.os>'.
-    default: ''
-
-  cache-restore-keys:
-    description: Restore-keys for the custom cache step. Optional.
-    default: ''
-
   github-token:
     description: GitHub token for API authentication.
     default: ${{ github.token }}
@@ -88,14 +76,6 @@ runs:
           ~/.local/state/mise/task-sources
         key: ${{ format('mise-task-{0}-{1}', runner.os, hashFiles('mise.toml')) }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
         restore-keys: ${{ format('mise-task-{0}-{1}', runner.os, hashFiles('mise.toml')) }}-${{ github.job }}
-
-    - name: Cache (custom)
-      if: inputs.cache-path != ''
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ${{ inputs.cache-path }}
-        key: ${{ inputs.cache-key != '' && inputs.cache-key || format('custom-{0}', runner.os) }}
-        restore-keys: ${{ inputs.cache-restore-keys }}
 
     - name: Mise doctor
       if: ${{ inputs.debug }}
