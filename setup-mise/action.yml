@@ -22,7 +22,13 @@ inputs:
     description: |-
       Named cache preset(s) to enable. Comma-separated for multiple (e.g. 'nub', 'eslint', 'nub,eslint').
       Each preset runs as an independent cache step with its own key and path.
-      Available presets: 'nub', 'mise-task', 'eslint'.
+      Available presets: 'nub', 'eslint', 'mise-task'.
+    default: ''
+
+  cache-scope:
+    description: |-
+      Extra scope for the 'mise-task' preset, usually the matrix runtime (e.g. 'node@22').
+      Leave empty for non-matrix jobs.
     default: ''
 
   github-token:
@@ -50,32 +56,43 @@ runs:
         cache: true
         github_token: ${{ inputs.github-token }}
 
+    - name: Resolve Nub store
+      id: nub-store
+      if: contains(format(',{0},', inputs.cache-preset), ',nub,')
+      shell: bash
+      run: echo "path=$(nub store path)" >> "$GITHUB_OUTPUT"
+
     - name: Cache Nub
-      if: contains(inputs.cache-preset, 'nub')
+      if: contains(format(',{0},', inputs.cache-preset), ',nub,')
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ~/.local/share/nub/store/v1
-        key: ${{ format('nub-{0}-{1}', runner.os, hashFiles('nub.lock')) }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: ${{ format('nub-{0}-{1}', runner.os, hashFiles('nub.lock')) }}-${{ github.job }}
+        path: ${{ steps.nub-store.outputs.path }}
+        key: nub-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nub.lock') }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          nub-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nub.lock') }}-${{ github.job }}-
 
     - name: Cache ESLint
-      if: contains(inputs.cache-preset, 'eslint')
+      if: contains(format(',{0},', inputs.cache-preset), ',eslint,')
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: .eslintcache
-        key: ${{ format('eslint-{0}-{1}', runner.os, hashFiles('nub.lock')) }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: ${{ format('eslint-{0}-{1}', runner.os, hashFiles('nub.lock')) }}-${{ github.job }}
+        key: eslint-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nub.lock') }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          eslint-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('nub.lock') }}-${{ github.job }}-
 
-    - name: Cache Mise task artifacts
-      if: contains(inputs.cache-preset, 'mise-task')
+    - name: Configure mise task cache
+      if: contains(format(',{0},', inputs.cache-preset), ',mise-task,')
+      shell: bash
+      run: echo "MISE_TASK_CACHE_DIR=${{ runner.temp }}/mise-task-cache" >> "$GITHUB_ENV"
+
+    - name: Cache mise task artifacts
+      if: contains(format(',{0},', inputs.cache-preset), ',mise-task,')
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: |
-          ~/.cache/mise/task-artifacts
-          ~/.local/state/mise/task-artifacts
-          ~/.local/state/mise/task-sources
-        key: ${{ format('mise-task-{0}-{1}', runner.os, hashFiles('mise.toml')) }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
-        restore-keys: ${{ format('mise-task-{0}-{1}', runner.os, hashFiles('mise.toml')) }}-${{ github.job }}
+        path: ${{ runner.temp }}/mise-task-cache
+        key: mise-task-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.cache-scope }}-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: |
+          mise-task-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.cache-scope }}-${{ github.job }}-
 
     - name: Mise doctor
       if: ${{ inputs.debug }}

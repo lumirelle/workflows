@@ -14,9 +14,9 @@ Cache support is powered by [`actions/cache`](https://github.com/actions/cache).
 
 There are some cache presets supported via the `cache-preset` input:
 
-- `nub` — Caches [nub virtual store](https://nubjs.com/docs/install/virtual-store#one-symlink-per-package) (`~/.local/share/nub/store/v1`), keyed by `nub.lock`
-- `eslint` — Caches ESLint's lint cache (`--cache`, default `.eslintcache`), keyed by OS and `nub.lock`. Your lint task must pass `--cache` and use the default cache location.
-- `mise-task` — Caches mise task artifacts & state (`~/.cache/mise/task-artifacts`, `~/.local/state/mise/task-artifacts`, `~/.local/state/mise/task-sources`), keyed by OS. Requires `cache = { enabled = true }` in your `mise.toml` tasks.
+- `nub` — Caches the [nub virtual store](https://nubjs.com/docs/install/virtual-store#one-symlink-per-package) at the path reported by `nub store path`, keyed by OS, architecture and `nub.lock`.
+- `eslint` — Caches ESLint's lint cache at the default `.eslintcache` location, keyed by OS, architecture and `nub.lock`. Run ESLint with `--cache --cache-strategy content` for stable hits on fresh checkouts.
+- `mise-task` — Sets `MISE_TASK_CACHE_DIR` to `${{ runner.temp }}/mise-task-cache` and caches that directory, keyed by OS, architecture, `cache-scope` and job. Requires `cache = { enabled = true }` in your `mise.toml` tasks. mise stores data under `$MISE_TASK_CACHE_DIR/v2`; the preset caches the parent directory.
 
 You can pass a single preset or comma-separated multiple:
 
@@ -27,6 +27,15 @@ You can pass a single preset or comma-separated multiple:
 ```
 
 Each preset runs as an independent cache step with its own key and path.
+
+For matrix jobs, pass `matrix.runtime` as `cache-scope` so each runtime gets its own mise task cache. Leave it empty for non-matrix jobs:
+
+```yaml
+- uses: lumirelle/workflows/setup-mise@main
+  with:
+    cache-preset: 'nub,mise-task'
+    cache-scope: ${{ matrix.runtime }}
+```
 
 ## Workflows
 
