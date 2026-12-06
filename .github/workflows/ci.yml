@@ -56,7 +56,7 @@ jobs:
     runs-on: ${{ inputs.primary-os }}
     steps:
       - name: Setup mise
-        uses: lumirelle/workflows/setup-mise@v11
+        uses: lumirelle/workflows/setup-mise@v12
         with:
           cache-preset: ${{ inputs.check-cache-preset != '' && inputs.check-cache-preset || inputs.cache-preset }}
           debug: ${{ inputs.debug }}
@@ -74,7 +74,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Setup mise
-        uses: lumirelle/workflows/setup-mise@v11
+        uses: lumirelle/workflows/setup-mise@v12
         with:
           cache-preset: ${{ inputs.test-cache-preset != '' && inputs.test-cache-preset || inputs.cache-preset }}
           cache-scope: ${{ matrix.runtime }}

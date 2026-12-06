@@ -31,7 +31,7 @@ jobs:
       contents: read
     steps:
       - name: Setup mise
-        uses: lumirelle/workflows/setup-mise@v11
+        uses: lumirelle/workflows/setup-mise@v12
         with:
           cache-preset: ${{ inputs.cache-preset }}
           debug: ${{ inputs.debug }}
