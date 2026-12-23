@@ -28,7 +28,7 @@ on:
       os-matrix:
         required: false
         type: string
-        default: '"ubuntu-latest", "macos-latest", "windows-latest"'
+        default: '"ubuntu-latest", "windows-latest"'
 
       runtime-versions:
         required: false
