@@ -3,6 +3,7 @@ name: CI Coverage
 on:
   push:
     branches: [main]
+    tags-ignore: ['v*']
   pull_request:
     branches: [main]
 
