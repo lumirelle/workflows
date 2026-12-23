@@ -18,6 +18,11 @@ on:
         type: string
         default: mise run test --coverage
 
+      repository:
+        required: false
+        type: string
+        default: ${{ github.repository }}
+
       debug:
         required: false
         type: boolean
@@ -40,6 +45,7 @@ jobs:
         run: ${{ inputs.test }}
 
       - name: Upload coverage to Codecov
+        if: github.repository == inputs.repository
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}

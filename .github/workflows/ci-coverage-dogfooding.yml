@@ -14,5 +14,6 @@ jobs:
     permissions:
       id-token: write
     with:
+      repository: lumirelle/workflows
       cache-preset: nub
       debug: true

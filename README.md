@@ -73,8 +73,11 @@ jobs:
 - [ci.yml](./.github/workflows/ci.yml): A workflow for continuous integration, runs `mise run check` & `mise run test` by default
 - [ci-autofix.yml](./.github/workflows/ci-autofix.yml): A workflow for continuous integration with autofix, runs `mise run fix` by default
 - [ci-coverage.yml](./.github/workflows/ci-coverage.yml): A workflow for continuous integration with code coverage, runs `mise run test --coverage` by default
+  - Set `repository` to `owner/repo` to keep running coverage tests on forks but only upload results from the specified repository. By default, all callers upload.
 
 ### Release
+
+Replace `owner/repo` in the [examples](./examples) with your repository name. Copy `ci.yml` alongside `release.yml` so tagged releases run the same CI checks before publishing.
 
 - [release.yml](./.github/workflows/release.yml): A workflow for releasing a new version, runs `mise run changelog` && `mise run publish` by default
 - [release-commit.yml](./.github/workflows/release-commit.yml): A workflow for generating a release commit, runs `mise run publish-commit`
