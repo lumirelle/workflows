@@ -25,7 +25,7 @@ on:
 
 jobs:
   autofix:
-    if: ${{ inputs.fix != '' }}
+    if: "${{ inputs.fix != '' && !(github.event_name == 'push' && github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'chore: release ')) && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}"
     runs-on: ${{ inputs.primary-os }}
     permissions:
       contents: read

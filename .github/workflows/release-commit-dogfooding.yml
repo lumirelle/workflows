@@ -2,15 +2,18 @@ name: Release Commit Dogfooding
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches: ['**']
+    tags: ['!**']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
 
 jobs:
   release-commit:
-    if: github.repository == 'lumirelle/workflows'
+    if: "${{ github.repository == 'lumirelle/workflows' && github.ref_name == 'main' && !startsWith(github.event.head_commit.message, 'chore: release ') }}"
     uses: lumirelle/workflows/.github/workflows/release-commit.yml@main
     with:
       cache-preset: nub
