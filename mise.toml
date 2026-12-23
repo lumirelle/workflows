@@ -79,7 +79,7 @@ git update-ref refs/heads/$VERSION_BRANCH refs/heads/main
 git push origin $VERSION_BRANCH --force
 '''
 run_windows = '''
-git update-ref refs/heads/$VERSION_BRANCH refs/heads/main
+git update-ref refs/heads/%VERSION_BRANCH% refs/heads/main
 git push origin %VERSION_BRANCH% --force
 '''
 
