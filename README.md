@@ -77,7 +77,7 @@ jobs:
 
 ### Release
 
-Replace `owner/repo` in the [examples](./examples) with your repository name. Copy `ci.yml` alongside `release.yml` so tagged releases run the same CI checks before publishing.
+Replace `owner/repo` in the [examples](./examples) with your repository name. Copy `ci.yml` alongside `release.yml` so tagged releases run the same CI checks before publishing, and copy `ci-coverage.yml` as well if the release should also run coverage.
 
 - [release.yml](./.github/workflows/release.yml): A workflow for releasing a new version, runs `mise run changelog` && `mise run publish` by default
 - [release-commit.yml](./.github/workflows/release-commit.yml): A workflow for generating a release commit, runs `mise run publish-commit` by default. It only runs on pushes to `main` and skips release commits, which are detected by the `chore: release` commit message prefix.
