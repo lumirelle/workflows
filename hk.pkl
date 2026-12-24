@@ -65,7 +65,6 @@ steps {
   ["oxfmt"] = Builtins.oxfmt
 
   // Configurations
-  ["mise"] = Builtins.mise
   ["stylua"] = Builtins.stylua
   ["hk"] = Builtins.hk_validate
   ["pkl-format"] = (Builtins.pkl_format) {
