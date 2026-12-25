@@ -18,6 +18,6 @@ jobs:
   ci:
     uses: lumirelle/workflows/.github/workflows/ci.yml@main
     with:
-      check-cache-preset: 'nub,eslint'
+      check-cache-preset: nub
       test-cache-preset: nub
       debug: true
