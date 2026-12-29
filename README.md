@@ -76,6 +76,12 @@ jobs:
 - [ci-coverage.yml](./.github/workflows/ci-coverage.yml): A workflow for continuous integration with code coverage, runs `mise run test --coverage` by default
   - Set `repository` to `owner/repo` to keep running coverage tests on forks but only upload results from the specified repository. By default, all callers upload.
 
+### Dependency Upgrades
+
+Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**.
+
+- [upgrade.yml](./.github/workflows/upgrade.yml): Opens [mise upgrade PRs](https://mise.jdx.dev/dev-tools/upgrade-prs.html).
+
 ### Release
 
 Replace `owner/repo` in the [examples](./examples) with your repository name. Copy `ci.yml` alongside `release.yml` so tagged releases run the same CI checks before publishing, and copy `ci-coverage.yml` as well if the release should also run coverage.
