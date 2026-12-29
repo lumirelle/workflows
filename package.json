@@ -4,20 +4,11 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@lumirelle/code-style": "^0.2.0-beta.9",
+    "@lumirelle/code-style": "^0.2.0-beta.10",
     "bumpp": "^12.3.0",
     "changelogithub": "^15.0.5",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "taze": "^21.3.0",
     "tsrs": "^7.1.0"
-  },
-  "devEngines": {
-    "packageManager": {
-      "name": "nub",
-      "version": "^0.11.3",
-      "onFail": "ignore"
-    }
-  },
-  "packageManager": "nub@0.11.3"
+  }
 }
