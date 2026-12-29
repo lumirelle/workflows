@@ -33,4 +33,4 @@ jobs:
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
       !startsWith(github.event.head_commit.message, 'chore: release ')
-    uses: lumirelle/workflows/.github/workflows/release-commit.yml@v12
+    uses: lumirelle/workflows/.github/workflows/release-commit.yml@v13

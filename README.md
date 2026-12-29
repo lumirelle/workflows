@@ -22,7 +22,7 @@ There are some cache presets supported via the `cache-preset` input:
 You can pass a single preset or comma-separated multiple:
 
 ```yaml
-- uses: lumirelle/workflows/setup-mise@main
+- uses: lumirelle/workflows/setup-mise@v13
   with:
     cache-preset: 'aube,mise-task'
 ```
@@ -32,7 +32,7 @@ Each preset runs as an independent cache step with its own key and path.
 For matrix jobs, pass `matrix.runtime` as `cache-scope` so each runtime gets its own mise task cache. Leave it empty for non-matrix jobs:
 
 ```yaml
-- uses: lumirelle/workflows/setup-mise@main
+- uses: lumirelle/workflows/setup-mise@v13
   with:
     cache-preset: 'aube,mise-task'
     cache-scope: ${{ matrix.runtime }}
@@ -49,7 +49,7 @@ Every runnable step is optional: pass an empty string for its input to skip it. 
 ```yaml
 jobs:
   ci:
-    uses: lumirelle/workflows/.github/workflows/ci.yml@main
+    uses: lumirelle/workflows/.github/workflows/ci.yml@v13
     permissions:
       contents: read
     with:
@@ -65,7 +65,7 @@ For example, to cache ESLint for the check job only:
 ```yaml
 jobs:
   ci:
-    uses: lumirelle/workflows/.github/workflows/ci.yml@main
+    uses: lumirelle/workflows/.github/workflows/ci.yml@v13
     permissions:
       contents: read
     with:

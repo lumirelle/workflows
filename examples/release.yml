@@ -28,7 +28,7 @@ jobs:
     name: publish
     if: github.repository == 'owner/repo'
     needs: [ci, coverage]
-    uses: lumirelle/workflows/.github/workflows/release.yml@v12
+    uses: lumirelle/workflows/.github/workflows/release.yml@v13
     permissions:
       contents: write
       id-token: write
