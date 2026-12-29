@@ -51,7 +51,13 @@ on:
         default: false
 
 jobs:
+  # Both jobs use the same skip rules:
+  # 1. Skip the job if its command is empty.
+  # 2. Skip release commits on branch pushes because the tag push triggers CI.
+  # 3. Skip same-repository PRs because source branch pushes already trigger CI.
   check:
+    permissions:
+      contents: read
     if: "${{ inputs.check != '' && !(github.event_name == 'push' && github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'chore: release ')) && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}"
     runs-on: ${{ inputs.primary-os }}
     steps:
@@ -65,6 +71,8 @@ jobs:
         run: ${{ inputs.check }}
 
   test:
+    permissions:
+      contents: read
     if: "${{ inputs.test != '' && !(github.event_name == 'push' && github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'chore: release ')) && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}"
     strategy:
       matrix:

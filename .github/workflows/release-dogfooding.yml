@@ -4,18 +4,28 @@ on:
   push:
     tags: ['v*']
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions: {}
 
 jobs:
   ci:
+    name: verify
     uses: ./.github/workflows/ci-dogfooding.yml
+    permissions:
+      contents: read
 
   coverage:
-    uses: ./.github/workflows/ci-coverage-dogfooding.yml
+    name: report
+    uses: ./.github/workflows/coverage-dogfooding.yml
     permissions:
+      contents: read
       id-token: write
 
   release:
+    name: publish
     if: github.repository == 'lumirelle/workflows'
     needs: [ci, coverage]
     uses: lumirelle/workflows/.github/workflows/release.yml@main

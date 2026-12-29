@@ -2,22 +2,13 @@ name: CI Dogfooding
 
 on:
   workflow_call:
-  push:
-    branches: ['**']
-    tags: ['!**']
-  pull_request:
-    branches: [main]
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   ci:
-    uses: lumirelle/workflows/.github/workflows/ci.yml@main
+    uses: ./.github/workflows/ci.yml
     with:
-      check-cache-preset: aube
-      test-cache-preset: aube
+      cache-preset: aube
       debug: true
