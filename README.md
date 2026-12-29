@@ -6,7 +6,7 @@ A collection of reusable GitHub Actions workflows. Based on Mise. Inspired by [s
 
 ### Setup Mise
 
-Setup mise environment for your workflow.
+Setup [Mise](https://mise.jdx.dev) environment for your workflow.
 
 #### Cache Support
 
@@ -40,27 +40,34 @@ For matrix jobs, pass `matrix.runtime` as `cache-scope` so each runtime gets its
 
 ## Workflows
 
+Please refer to the [examples](examples).
+
+The release workflows rely on the CI & coverage workflows.
+
 Every runnable step is optional: pass an empty string for its input to skip it. When a step is the only step of a job, the whole job is skipped (including its setup).
 
 ```yaml
 jobs:
   ci:
-    uses: lumirelle/workflows/.github/workflows/ci.yml@v12
+    uses: lumirelle/workflows/.github/workflows/ci.yml@main
+    permissions:
+      contents: read
     with:
-      check: '' # skip `mise run check`
-      test: '' # skip `mise run test`
+      test: '' # Run checks without the test matrix.
 ```
 
-### Job specific cache presets
+### Job-Specific Cache Presets
 
-For the workflow who has more than one jobs inside, there are job specific cache presets.
+The CI workflow accepts `check-cache-preset` and `test-cache-preset`. Each falls back to `cache-preset`.
 
-For example, the CI workflow has two jobs: `check` & `test`. To cache ESLint for the check job only:
+For example, to cache ESLint for the check job only:
 
 ```yaml
 jobs:
   ci:
-    uses: lumirelle/workflows/.github/workflows/ci.yml@v12
+    uses: lumirelle/workflows/.github/workflows/ci.yml@main
+    permissions:
+      contents: read
     with:
       cache-preset: nub
       check-cache-preset: 'nub,eslint'
@@ -69,22 +76,18 @@ jobs:
 > [!Note]
 > For the workflow who has only one job, `cache-preset` is enough.
 
-### CI
+### CI & Coverage
 
-- [ci.yml](./.github/workflows/ci.yml): A workflow for continuous integration, runs `mise run check` & `mise run test` by default
-- [ci-autofix.yml](./.github/workflows/ci-autofix.yml): A workflow for continuous integration with autofix, runs `mise run fix` by default
-- [ci-coverage.yml](./.github/workflows/ci-coverage.yml): A workflow for continuous integration with code coverage, runs `mise run test --coverage` by default
-  - Set `repository` to `owner/repo` to keep running coverage tests on forks but only upload results from the specified repository. By default, all callers upload.
+- [ci.yml](./.github/workflows/ci.yml): Runs `mise run check` and `mise run test` in parallel by default.
+- [coverage.yml](./.github/workflows/coverage.yml): Runs `mise run test --coverage` by default.
+
+### Release
+
+- [release.yml](./.github/workflows/release.yml): Runs `mise run changelog`, `mise run build` & `mise run publish` by default.
+- [release-commit.yml](./.github/workflows/release-commit.yml): Runs `mise run build` and `mise run publish-commit` by default.
 
 ### Dependency Upgrades
 
 Under **Settings → Actions → General → Workflow permissions**, enable **Allow GitHub Actions to create and approve pull requests**.
 
 - [upgrade.yml](./.github/workflows/upgrade.yml): Opens [mise upgrade PRs](https://mise.jdx.dev/dev-tools/upgrade-prs.html).
-
-### Release
-
-Replace `owner/repo` in the [examples](./examples) with your repository name. Copy `ci.yml` alongside `release.yml` so tagged releases run the same CI checks before publishing, and copy `ci-coverage.yml` as well if the release should also run coverage.
-
-- [release.yml](./.github/workflows/release.yml): A workflow for releasing a new version, runs `mise run changelog` && `mise run publish` by default
-- [release-commit.yml](./.github/workflows/release-commit.yml): A workflow for generating a release commit, runs `mise run publish-commit` by default. It only runs on pushes to `main` and skips release commits, which are detected by the `chore: release` commit message prefix.
