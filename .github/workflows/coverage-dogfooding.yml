@@ -1,0 +1,17 @@
+name: Coverage Dogfooding
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  coverage:
+    name: codecov
+    if: github.repository == 'lumirelle/workflows'
+    uses: ./.github/workflows/coverage.yml
+    with:
+      cache-preset: aube
+      debug: true

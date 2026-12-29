@@ -1,0 +1,50 @@
+name: Coverage
+
+on:
+  workflow_call:
+    inputs:
+      primary-os:
+        required: false
+        type: string
+        default: ubuntu-latest
+
+      cache-preset:
+        required: false
+        type: string
+        default: ''
+
+      coverage:
+        required: false
+        type: string
+        default: mise run test --coverage
+
+      debug:
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  # The coverage job uses the following skip rules:
+  # 1. Skip the job if its command is empty.
+  # 2. Skip release commits on branch pushes because the tag push triggers coverage.
+  # 3. Skip same-repository PRs because source branch pushes already trigger coverage.
+  coverage:
+    if: "${{ inputs.coverage != '' && !(github.event_name == 'push' && github.ref_type == 'branch' && startsWith(github.event.head_commit.message, 'chore: release ')) && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository) }}"
+    runs-on: ${{ inputs.primary-os }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Setup mise
+        uses: lumirelle/workflows/setup-mise@v12
+        with:
+          cache-preset: ${{ inputs.cache-preset }}
+          debug: ${{ inputs.debug }}
+
+      - name: Run coverage
+        run: ${{ inputs.coverage }}
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
