@@ -1,6 +1,8 @@
 # Workflow
 
-A collection of reusable GitHub Actions workflows. Based on Mise. Inspired by [sxzz/workflows](https://github.com/sxzz/workflows).
+A collection of reusable GitHub Actions workflows for my self. Based on Mise. Inspired by [sxzz/workflows](https://github.com/sxzz/workflows).
+
+To make your own workflows, just fork this.
 
 ## Actions
 
@@ -40,9 +42,7 @@ For matrix jobs, pass `matrix.runtime` as `cache-scope` so each runtime gets its
 
 ## Workflows
 
-Please refer to the [examples](examples).
-
-The release workflows rely on the CI & coverage workflows.
+Use the [examples guide](examples/README.md) to choose workflows based on your project.
 
 Every runnable step is optional: pass an empty string for its input to skip it. When a step is the only step of a job, the whole job is skipped (including its setup).
 
