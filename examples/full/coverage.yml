@@ -12,3 +12,5 @@ jobs:
     name: codecov
     if: github.repository == 'owner/repo'
     uses: lumirelle/workflows/.github/workflows/coverage.yml@v13
+    with:
+      cache-preset: aube
