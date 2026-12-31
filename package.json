@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@lumirelle/code-style": "^0.2.0-beta.10",
+    "@lumirelle/code-style": "^0.2.0-beta.13",
     "bumpp": "^12.3.0",
     "changelogithub": "^15.0.5",
     "oxfmt": "^0.84.0",
